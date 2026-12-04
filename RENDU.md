@@ -31,9 +31,9 @@
 ## Exercice 4 — Déclaratif
 
 7. Quelle différence entre `kubectl create` et `kubectl apply` ?
-   >
+   >kubectl create relève d'une approche impérative : on ordonne la création d'une ressource précise (et la commande échoue si elle existe déjà). kubectl apply relève d'une approche déclarative : on décrit l'état désiré dans des fichiers YAML ; Kubernetes crée les ressources manquantes ou met à jour celles qui existent déjà pour correspondre aux manifestes.
 8. À quoi sert le `selector` d'un Service ? Que se passe-t-il s'il ne correspond à aucun pod ?
-   >
+   >Le selector permet au Service d'identifier les pods vers lesquels rediriger le trafic, en s'appuyant sur leurs labels. S'il ne correspond à aucun pod, le Service n'a aucun endpoint associé (kubectl get endpoints reste vide) et aucune requête ne peut être acheminée.
 
 ## Exercice 5 — Scaling & mises à jour
 
