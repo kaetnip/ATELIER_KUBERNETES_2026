@@ -53,9 +53,9 @@
 ## Exercice 6 — Portainer & Mario
 
 12. URL publique de votre Mario :
-    >
+    >https://silver-telegram-vgrx9r5qvjx24qq-8585.app.github.dev/
 13. Retrouvez le Deployment `mario` en ligne de commande. Portainer et `kubectl` parlent-ils au même composant ? Lequel ?
-    >
+    >Oui, le Deployment mario créé depuis l'interface graphique est un objet Kubernetes standard parfaitement visible via kubectl get deploy mario. Portainer et kubectl communiquent tous les deux avec le même composant : l'API Server de Kubernetes.
 
 ## Bonus (facultatif)
 
