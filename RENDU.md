@@ -39,12 +39,15 @@
 
 9. Sur quels nœuds se trouvent vos 3 réplicas ? Collez la sortie de `kubectl get pods -l app=site -o wide`.
    ```
-
+NAME                   READY   STATUS    RESTARTS   AGE     IP          NODE               NOMINATED NODE   READINESS GATES
+site-75775484b-dxwf7   1/1     Running   0          4m42s   10.42.1.5   k3d-lab-agent-1    <none>           <none>
+site-75775484b-f24sc   1/1     Running   0          8s      10.42.0.8   k3d-lab-agent-0    <none>           <none>
+site-75775484b-fdr7c   1/1     Running   0          9s      10.42.2.6   k3d-lab-server-0   <none>           <none>
    ```
 10. Avec l'image `nginx:9.99`, quel statut avait le pod ? Quelle commande vous a donné la cause ?
-    >
+    >Le nouveau pod (site-fc576997-rtxq2) était en statut Pending avec le conteneur en état Waiting pour la raison ErrImagePull (qui passe ensuite en ImagePullBackOff), car l'image nginx:9.99 est introuvable.
 11. Pendant la panne, le site restait-il accessible ? Pourquoi ?
-    >
+    >Oui, le site restait accessible. Lors d'une mise à jour progressive (rolling update), Kubernetes ne supprime pas les anciens pods tant que le nouveau pod n'est pas prêt (Running / Ready). Comme le nouveau pod échoue à télécharger son image, les anciens réplicas sains restent actifs et continuent de servir le trafic sans interruption.   
 
 ## Exercice 6 — Portainer & Mario
 
